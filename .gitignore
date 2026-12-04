@@ -1,0 +1,15 @@
+# archivos con informacion sensible
+.env
+.env.*
+!.env.example
+
+# configuracion local de los editores
+.vscode/
+.idea/
+
+# dependencias
+node_modules/
+
+# archivos temporales
+.DS_Store
+Thumbs.db
