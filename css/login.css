@@ -1,0 +1,183 @@
+/* estilos de la pantalla de login, minimalista y mobile-first */
+
+/* evita franjas alrededor del contenedor */
+body {
+    margin: 0;
+    background: #04684c;
+}
+
+/* variables propias del login para no chocar con estilos.css */
+.contenedor-login {
+    --fondo: #04684c;
+    --texto: #f4f7f2;
+    --texto-suave: #c3dccf;
+    --linea: rgba(244, 247, 242, 0.4);
+    --acento: #fddf06;
+    --botones: #f6f1e4;
+    --error: #ffc2b8;
+
+    /* barlow condensed para titulos y boton, barlow para el resto */
+    --fuente-titulo: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    --fuente-texto: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: var(--fuente-texto);
+    line-height: 1.5;
+}
+
+.contenedor-login *,
+.contenedor-login *::before,
+.contenedor-login *::after {
+    box-sizing: border-box;
+}
+
+/* sin tarjeta: el contenido va directo sobre el fondo */
+.tarjeta-login {
+    width: 100%;
+    max-width: 22rem;
+}
+
+.cabecera-login {
+    margin-bottom: 2.5rem;
+}
+
+.cabecera-login h1 {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(3.5rem, 20vw, 5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+}
+
+.cabecera-login h1 span {
+    color: var(--acento);
+}
+
+.cabecera-login p {
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    color: var(--texto-suave);
+}
+
+.tarjeta-login h2 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--texto-suave);
+}
+
+/* campos con solo linea inferior */
+.campo {
+    margin-bottom: 1.25rem;
+}
+
+.campo label {
+    display: block;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    color: var(--texto-suave);
+}
+
+/* 16px minimo en los inputs para que ios no haga zoom al enfocar */
+.campo input {
+    width: 100%;
+    padding: 0.6rem 0;
+    font: inherit;
+    font-size: 1.0625rem;
+    color: var(--texto);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--linea);
+    border-radius: 0;
+    transition: border-color 0.15s ease;
+}
+
+.campo input::placeholder {
+    color: #9cc2b0;
+}
+
+.campo input:focus-visible {
+    outline: none;
+    border-bottom-color: var(--acento);
+    box-shadow: 0 1px 0 0 var(--acento);
+}
+
+/* mantiene el fondo verde cuando el navegador autocompleta */
+.campo input:-webkit-autofill {
+    -webkit-text-fill-color: var(--texto);
+    caret-color: var(--texto);
+    box-shadow: 0 0 0 100px var(--fondo) inset;
+}
+
+/* unico elemento con color solido */
+#btnLogin {
+    width: 100%;
+    min-height: 3rem;
+    margin-top: 0.75rem;
+    font-family: var(--fuente-titulo);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--fondo);
+    background: var(--botones);
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+#btnLogin:hover {
+    opacity: 0.9;
+}
+
+#btnLogin:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 3px;
+}
+
+/* estado mientras se comprueban las credenciales */
+#btnLogin:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* mensaje de error en texto simple, oculto mientras esta vacio */
+#mensaje {
+    margin: 1rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--error);
+}
+
+#mensaje:empty {
+    display: none;
+}
+
+/* variante para mensajes correctos, se activa con la clase exito */
+#mensaje.exito {
+    color: var(--acento);
+}
+
+.pie-login {
+    margin-top: 2.5rem;
+}
+
+.pie-login p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--texto-suave);
+}
+
+/* respeta a quien desactiva las animaciones */
+@media (prefers-reduced-motion: reduce) {
+    .campo input,
+    #btnLogin {
+        transition: none;
+    }
+}
