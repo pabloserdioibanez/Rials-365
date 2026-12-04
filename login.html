@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesion | Rials G 365</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/login.css">
+
+    <!-- libreria oficial de supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+
+    <!-- conexion con supabase -->
+    <script src="js/supabase.js" defer></script>
+
+    <!-- funcionamiento de la autenticacion -->
+    <script src="js/auth.js" defer></script>
+</head>
+<body>
+
+    <main class="contenedor-login">
+
+        <section class="tarjeta-login">
+
+            <header class="cabecera-login">
+                <h1>Rials <span>365</span></h1>
+                <p>365 dias. Un grupo. Mil historias</p>
+            </header>
+
+            <h2>Iniciar sesion</h2>
+
+            <form id="formLogin">
+
+                <div class="campo">
+                    <label for="correo">Correo electronico</label>
+                    <input type="email" id="correo" name="correo"
+                           placeholder="Introduce tu correo"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="campo">
+                    <label for="contrasena">Contraseña</label>
+                    <input type="password" id="contrasena" name="contrasena"
+                           placeholder="Introduce tu contraseña"
+                           autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" id="btnLogin">
+                    Iniciar sesion
+                </button>
+
+                <!-- aqui mostraremos los errores de autenticacion -->
+                <p id="mensaje" role="status"></p>
+
+            </form>
+
+            <footer class="pie-login">
+                <p>Acceso exclusivo para miembros de Rials G</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
